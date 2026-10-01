@@ -1,0 +1,8 @@
+{
+  "name": "@before-you-paste/cli",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Print a plain-English verdict for a command. Nothing is executed or uploaded.",
+  "type": "module"
+}

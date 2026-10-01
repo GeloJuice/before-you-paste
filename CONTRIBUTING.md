@@ -13,7 +13,7 @@ npm test
 
 ## How a command is judged
 
-The checker lives in `packages/engine` (`@before-you-paste/engine`). The website and the browser extension both use that package. They do not each keep their own copy of the rules.
+The checker lives in `packages/engine` (`@before-you-paste/engine`). The website, the browser extension, and the command-line tool all use that package. They do not each keep their own copy of the rules.
 
 1. `packages/engine/src/deobfuscate.ts` undoes one hiding trick at a time and records a layer a person can read.
 2. `packages/engine/src/tokenize.ts` splits the readable text into commands for bash, PowerShell, or Command Prompt. Quotes, pipes, `&&`, substitutions, and line continuations are handled here.

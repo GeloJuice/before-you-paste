@@ -22,5 +22,14 @@
       "@before-you-paste/engine": ["packages/engine/src/index.ts"]
     }
   },
-  "include": ["src", "tests", "vite.config.ts", "packages/engine/src", "extension/src", "extension/tests"]
+  "include": [
+    "src",
+    "tests",
+    "vite.config.ts",
+    "packages/engine/src",
+    "packages/cli/src",
+    "packages/cli/tests",
+    "extension/src",
+    "extension/tests"
+  ]
 }

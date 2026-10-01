@@ -16,7 +16,7 @@ describe('no network in the app', () => {
   it('does not call fetch, websockets, or analytics', () => {
     const paths = [
       ...files('src'),
-      ...files('packages/engine'),
+      ...files('packages').filter((path) => !path.includes(`${join('packages', 'cli', 'dist')}`)),
       ...files('extension').filter(
         (path) => !path.includes(`${join('extension', 'dist')}`) && !path.includes(`${join('extension', 'tests')}`),
       ),

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 extension/dist/
+packages/cli/dist/
 dev-dist/
 *.local
 .DS_Store
