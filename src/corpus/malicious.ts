@@ -1,4 +1,4 @@
-import { encodeUtf16LeBase64 } from '../engine/text';
+import { encodeUtf16LeBase64 } from '@before-you-paste/engine';
 import type { CorpusCase } from './types';
 
 function row(id: string, command: string, note: string, verdicts?: CorpusCase['verdicts']): CorpusCase {

@@ -1,10 +1,18 @@
 /// <reference types="vitest/config" />
+import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const engineEntry = fileURLToPath(new URL('./packages/engine/src/index.ts', import.meta.url));
+
 export default defineConfig({
   base: './',
+  resolve: {
+    alias: {
+      '@before-you-paste/engine': engineEntry,
+    },
+  },
   plugins: [
     preact(),
     VitePWA({
@@ -54,6 +62,6 @@ export default defineConfig({
   ],
   test: {
     environment: 'node',
-    include: ['tests/**/*.test.ts'],
+    include: ['tests/**/*.test.ts', 'extension/**/*.test.ts', 'packages/**/*.test.ts'],
   },
 });

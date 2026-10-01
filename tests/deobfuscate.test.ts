@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deobfuscate } from '../src/engine/deobfuscate';
-import { encodeUtf16LeBase64 } from '../src/engine/text';
+import { deobfuscate, encodeUtf16LeBase64 } from '@before-you-paste/engine';
 
 describe('deobfuscation layers', () => {
   it('decodes PowerShell -EncodedCommand as UTF-16LE and keeps the layer', () => {

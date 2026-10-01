@@ -1,0 +1,12 @@
+{
+  "name": "@before-you-paste/engine",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Deterministic plain-English command checker. No network. Never executes a command.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": ["src"]
+}

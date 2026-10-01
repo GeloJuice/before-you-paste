@@ -60,7 +60,7 @@ After one online visit, the page saves itself for offline use.
 
 ## What it checks
 
-The checker is a set of fixed rules, not a chatbot. It knows how to read Terminal commands (bash and zsh), PowerShell, and Command Prompt, including pipes, `&&`, quotes, `$(...)`, backticks, and line breaks. It tries to undo common hiding tricks and shows each step:
+The checker is a set of fixed rules, not a chatbot. The same rules live in one shared package, `packages/engine`, and the website and the browser extension both use it. It knows how to read Terminal commands (bash and zsh), PowerShell, and Command Prompt, including pipes, `&&`, quotes, `$(...)`, backticks, and line breaks. It tries to undo common hiding tricks and shows each step:
 
 - PowerShell `-EncodedCommand` (base64 in UTF-16)
 - other base64, including `echo ... | base64 -d | sh`
@@ -76,6 +76,58 @@ The danger rules cover download-and-run one-liners, administrator rights, deleti
 Safe does not mean “this cannot hurt you.” It means none of the patterns in this tool matched. New hiding tricks can slip through. This is not antivirus. See [SECURITY.md](SECURITY.md).
 
 If you want to add a pattern, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Browser extension
+
+The extension watches for a web page copying a command. If that text looks like something you would paste into Terminal, PowerShell, Command Prompt, or the Windows Run box, it shows a large warning on the page and a mark on the toolbar icon. The warning uses the same checker as this website.
+
+If that page also says things like “press Win+R”, “Windows + R”, “open Terminal”, “Ctrl+V”, “verify you are human”, or “fix the error”, the warning says this looks like a ClickFix scam.
+
+The warning has two actions:
+
+- **Clear my clipboard** replaces what the page copied, so a later paste does not drop the command into a terminal.
+- **Report this page** opens instructions that are stored inside the extension. It does not send the address anywhere.
+
+The extension does not collect data. It has no account. It does not load code from the internet.
+
+### Install it (load unpacked)
+
+You need Node.js 20 or newer, and a current Chrome, Edge, or Firefox. Firefox has to be version 128 or newer.
+
+```bash
+npm install
+npm run build:extension
+```
+
+`npm install` also builds the extension. The folder to load is `extension/dist`.
+
+**Chrome or Edge**
+
+1. Open `chrome://extensions`. In Edge, open `edge://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked**.
+4. Choose the `extension/dist` folder.
+
+**Firefox**
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on**.
+3. Choose the file `extension/dist/manifest.json`.
+
+Firefox forgets a temporary add-on when you close the browser. Load it again next time.
+
+### Try the warning
+
+Open `extension/test-page/index.html` in that same browser. It is a fake scam page. Every address on it is `example.invalid`, which is not a real website. Click a copy button. You should see the warning. Nothing is downloaded.
+
+### Permissions
+
+Each permission is there for one reason. There is no permission to talk to the network, no storage, and no remote code.
+
+| Permission | Why it is there |
+| --- | --- |
+| **clipboardWrite** | The **Clear my clipboard** button has to replace what the page copied. The extension does not watch your clipboard in the background. It only sees text at the moment a page copies it, because that is when the page hands the text to the copy action. |
+| **Content scripts on `http://*/*` and `https://*/*`** | A scam page can be any website. The warning has to appear on that page. The extension does not read passwords, and it does not upload the page. `http` and `https` are listed in the manifest under `content_scripts`, not as a separate host permission, so the extension cannot silently download those sites. |
 
 ## License
 

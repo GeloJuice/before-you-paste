@@ -65,3 +65,9 @@ const dir = path.join(process.cwd(), 'public', 'icons');
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'icon-192.png'), png(192));
 fs.writeFileSync(path.join(dir, 'icon-512.png'), png(512));
+
+const ext = path.join(process.cwd(), 'extension', 'icons');
+fs.mkdirSync(ext, { recursive: true });
+fs.writeFileSync(path.join(ext, 'icon-16.png'), png(16));
+fs.writeFileSync(path.join(ext, 'icon-48.png'), png(48));
+fs.writeFileSync(path.join(ext, 'icon-128.png'), png(128));

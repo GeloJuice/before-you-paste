@@ -14,7 +14,14 @@ function files(dir: string): string[] {
 
 describe('no network in the app', () => {
   it('does not call fetch, websockets, or analytics', () => {
-    const paths = [...files('src'), 'index.html'].filter((path) => /\.(ts|tsx|css|html|svg)$/.test(path));
+    const paths = [
+      ...files('src'),
+      ...files('packages/engine'),
+      ...files('extension').filter(
+        (path) => !path.includes(`${join('extension', 'dist')}`) && !path.includes(`${join('extension', 'tests')}`),
+      ),
+      'index.html',
+    ].filter((path) => /\.(ts|tsx|css|html|svg|json|mjs)$/.test(path));
     const banned = [/fetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /sendBeacon/, /google-analytics/, /gtag\s*\(/];
     for (const path of paths) {
       const text = readFileSync(path, 'utf8');

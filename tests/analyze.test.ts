@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { analyze } from '../src/engine/analyze';
-import { encodeUtf16LeBase64 } from '../src/engine/text';
+import { analyze, encodeUtf16LeBase64 } from '@before-you-paste/engine';
 
 describe('verdicts', () => {
   it('rates everyday installers as safe', () => {

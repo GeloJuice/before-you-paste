@@ -9,6 +9,7 @@ Before You Paste is a reading aid. It explains a command and compares it with kn
 - The page does not call an API. The command is not uploaded.
 - Decoding base64, hex, or character codes is string math only. The decoded text is shown. It is not passed to a shell.
 - A link you copy puts the command in the URL hash (`#cmd=`). Browsers do not send the hash to the server. The hash does stay in local history, and anyone you send the link to can read it.
+- The browser extension has no network permission and no remote code. A warning stays on your machine. **Report this page** opens a local instructions page; it does not submit the address. The only clipboard write is the button that clears what a page just copied.
 
 ## What can still go wrong
 

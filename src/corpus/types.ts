@@ -1,4 +1,4 @@
-import type { VerdictId } from '../engine/types';
+import type { VerdictId } from '@before-you-paste/engine';
 
 export interface CorpusCase {
   id: string;

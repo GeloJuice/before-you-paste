@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Report this page — Before You Paste</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #10151c;
+        color: #f4f7fb;
+        line-height: 1.45;
+      }
+      main { max-width: 40rem; margin: 0 auto; padding: 24px 16px 48px; }
+      h1 { font-size: 2rem; line-height: 1.2; }
+      p, li { font-size: 1.15rem; }
+      #url {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 1rem;
+        background: #1c2633;
+        padding: 12px;
+        border-radius: 8px;
+        word-break: break-all;
+      }
+      a { color: #f4f7fb; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Report this page</h1>
+      <p>
+        This page is stored inside the Before You Paste extension. It does not send the address,
+        the command, or anything else to a server. Nothing here leaves this browser.
+      </p>
+      <p>Page address:</p>
+      <p id="url">No page address was included.</p>
+      <h2>What to do</h2>
+      <ol>
+        <li>Close the site that asked you to paste a command.</li>
+        <li>If the warning is still open, use Clear my clipboard so a later paste does not insert the command.</li>
+        <li>If you already ran the command, disconnect from the internet. Do not paste a second command from the same site.</li>
+        <li>
+          Ask someone you trust for help, or contact the company that was being impersonated using a phone
+          number or website you look up yourself. Do not use a number printed on the same page.
+        </li>
+        <li>
+          You can also tell your browser vendor about the site from the browser’s own help menu. This
+          extension does not open that form for you.
+        </li>
+      </ol>
+    </main>
+    <script src="report.js"></script>
+  </body>
+</html>

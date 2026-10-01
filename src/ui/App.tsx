@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { analyze } from '../engine/analyze';
-import type { ShellKind, VerdictId } from '../engine/types';
+import { analyze, type ShellKind, type VerdictId } from '@before-you-paste/engine';
 import { examples } from '../examples';
 import { decodeShareHash, encodeShareHash } from '../share';
 

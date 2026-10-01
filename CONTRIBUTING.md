@@ -13,12 +13,14 @@ npm test
 
 ## How a command is judged
 
-1. `src/engine/deobfuscate.ts` undoes one hiding trick at a time and records a layer a person can read.
-2. `src/engine/tokenize.ts` splits the readable text into commands for bash, PowerShell, or Command Prompt. Quotes, pipes, `&&`, substitutions, and line continuations are handled here.
-3. `src/engine/detect.ts` guesses which of those three the line was written for. The person can override it in the page.
-4. `src/engine/rules.ts` looks for dangerous patterns. Each finding has an id, a severity (`low`, `medium`, `high`, or `critical`), and **one sentence** that says why, written for someone who does not use a terminal.
-5. `src/engine/explain.ts` writes the “what this does” lines.
-6. `src/engine/analyze.ts` turns the strongest severity into a verdict:
+The checker lives in `packages/engine` (`@before-you-paste/engine`). The website and the browser extension both use that package. They do not each keep their own copy of the rules.
+
+1. `packages/engine/src/deobfuscate.ts` undoes one hiding trick at a time and records a layer a person can read.
+2. `packages/engine/src/tokenize.ts` splits the readable text into commands for bash, PowerShell, or Command Prompt. Quotes, pipes, `&&`, substitutions, and line continuations are handled here.
+3. `packages/engine/src/detect.ts` guesses which of those three the line was written for. The person can override it in the page.
+4. `packages/engine/src/rules.ts` looks for dangerous patterns. Each finding has an id, a severity (`low`, `medium`, `high`, or `critical`), and **one sentence** that says why, written for someone who does not use a terminal.
+5. `packages/engine/src/explain.ts` writes the “what this does” lines.
+6. `packages/engine/src/analyze.ts` turns the strongest severity into a verdict:
    - no findings → **Safe**
    - low or medium → **Caution**
    - high → **Dangerous**
@@ -26,7 +28,7 @@ npm test
 
 ## Add a rule
 
-1. Add the check in `src/engine/rules.ts`. Reuse an existing id when it is the same kind of harm. The ids that the page is built around are:
+1. Add the check in `packages/engine/src/rules.ts`. Reuse an existing id when it is the same kind of harm. The ids that the page is built around are:
    - `download-and-execute`
    - `privilege-escalation`
    - `destructive`
@@ -38,7 +40,7 @@ npm test
    - `obfuscation`
 2. Set the severity from what a non-technical person should do, not from how clever the command is. A one-step “download this and run it” is `critical`. `sudo apt install git` is `medium` (administrator password, but a normal installer). `rm -rf node_modules` is `low`. `rm -rf /` is `critical`.
 3. Write the `why` as one sentence. Say what happens to the person’s computer or accounts.
-4. If the command is a known program, add a plain-English line in `src/engine/explain.ts` so the page does not fall back to “runs the program X.”
+4. If the command is a known program, add a plain-English line in `packages/engine/src/explain.ts` so the page does not fall back to “runs the program X.”
 5. Add examples to the corpus:
    - a malicious example in `src/corpus/malicious.ts` that must **not** be rated Safe (aim for Dangerous or DO NOT RUN)
    - if the pattern sits near an everyday command, a benign example in `src/corpus/benign.ts`

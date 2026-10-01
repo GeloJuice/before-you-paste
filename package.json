@@ -5,12 +5,17 @@
   "license": "MIT",
   "description": "Plain-English explanations and danger ratings for commands, before you paste them into Terminal, PowerShell, or the Run box.",
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "icons": "node scripts/gen-icons.mjs"
+    "icons": "node scripts/gen-icons.mjs",
+    "build:extension": "node scripts/build-extension.mjs",
+    "prepare": "node scripts/build-extension.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -21,12 +26,14 @@
   "devDependencies": {
     "@preact/preset-vite": "^2.10.1",
     "@types/node": "^22.20.4",
+    "esbuild": "^0.25.12",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "vite-plugin-pwa": "^1.0.0",
     "vitest": "^3.2.4"
   },
   "dependencies": {
+    "@before-you-paste/engine": "workspace:*",
     "preact": "^10.26.6"
   }
 }

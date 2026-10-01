@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { analyze } from '../src/engine/analyze';
+import { analyze, type VerdictId } from '@before-you-paste/engine';
 import { benignCorpus, corpus, maliciousCorpus } from '../src/corpus';
-import type { VerdictId } from '../src/engine/types';
 
 const FALSE_ALARM: VerdictId[] = ['dangerous', 'do-not-run'];
 

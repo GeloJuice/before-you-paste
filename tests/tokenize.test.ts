@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseScript } from '../src/engine/tokenize';
+import { parseScript } from '@before-you-paste/engine';
 
 describe('bash tokenizer', () => {
   it('keeps pipes and quoted pipes apart', () => {
