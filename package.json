@@ -1,0 +1,32 @@
+{
+  "name": "before-you-paste",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Plain-English explanations and danger ratings for commands, before you paste them into Terminal, PowerShell, or the Run box.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "icons": "node scripts/gen-icons.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "baseline-browser-mapping": "2.11.26"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.1",
+    "@types/node": "^22.20.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^1.0.0",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "preact": "^10.26.6"
+  }
+}
