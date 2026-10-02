@@ -18,8 +18,7 @@
     "test": "vitest run",
     "icons": "node scripts/gen-icons.mjs",
     "build:extension": "node scripts/build-extension.mjs",
-    "build:cli": "node scripts/build-cli.mjs",
-    "prepare": "node scripts/build-extension.mjs && node scripts/build-cli.mjs"
+    "build:cli": "node scripts/build-cli.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -37,7 +36,7 @@
     "vitest": "^3.2.4"
   },
   "dependencies": {
-    "@before-you-paste/engine": "workspace:*",
+    "@before-you-paste/engine": "*",
     "preact": "^10.26.6"
   }
 }
